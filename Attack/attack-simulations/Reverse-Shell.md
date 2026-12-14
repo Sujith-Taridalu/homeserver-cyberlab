@@ -41,7 +41,7 @@ This command performs an **ARP ping sweep** across the lab network to detect whi
 
 ![nmap -sn scan output](../../screenshots/attack-simulation-1/ping-scan.png)
 
-*Figure 1: Performing a Ping Scan*
+*Figure 1: Performing a Ping Scan (non-lab home devices on the same network are blurred)*
 
 ---
 

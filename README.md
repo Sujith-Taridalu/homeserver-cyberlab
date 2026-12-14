@@ -14,6 +14,11 @@ Welcome to my personal cybersecurity home lab — a virtualized environment buil
   - 🔵 **Windows 10** – blue team/logging analysis
   - ⚙️ **Ubuntu Server** – hosts DVWA, web apps, and services
   - 🔐 **Windows Server 2022** – Domain Controller (Active Directory, DNS, GPOs)
+  - 📊 **Ubuntu (Splunk Enterprise)** – SIEM receiving AD logs via the Splunk Universal Forwarder
+  - 🍯 **Cowrie** – SSH honeypot
+
+> IP addresses in the write-ups use the placeholder range `10.10.10.0/24`; host
+> numbers (the last octet) match the screenshots.
 
 ---
 
@@ -21,7 +26,7 @@ Welcome to my personal cybersecurity home lab — a virtualized environment buil
 
 - Explore cybersecurity beyond certification paths
 - Simulate end-to-end attack chains and blue team responses
-- Host internal services (ad blockers, media servers, logging tools)
+- Centralize logging and response with a SIEM (Splunk)
 - Build deep system and network-level knowledge
 - Centralize authentication and authorization with Active Directory
 - Experiment with Windows domain security and policy enforcement
@@ -31,18 +36,21 @@ Welcome to my personal cybersecurity home lab — a virtualized environment buil
 ## 🎯 Skills Practiced
 
 ### 🔴 Red Team Activities
-- Reconnaissance with `nmap`, `netdiscover`, and `whois`
-- Exploitation using `Metasploit`, `Hydra`, and manual techniques
-- Web vulnerability testing with `Burp Suite`, `Damn Vulnerable Web Application (DVWA)`, SQL injection, XSS
-- 12 fully documented red team scenarios, including RCE, SQLi, MITM, and privilege escalation, executed against in-lab targets
-- Simulated end-to-end attack chains with custom and public exploits
-- Remote code execution via Metasploit modules and manual buffer overflows
+- Reconnaissance and enumeration with `nmap`, `searchsploit`, and `smbclient`
+- Exploitation using `Metasploit` (vsftpd 2.3.4 backdoor, distcc), `Hydra` brute force, and manual techniques
+- Web vulnerability testing against DVWA: manual SQL injection, XSS, command injection, and LFI
+- Man-in-the-middle credential capture with `arpspoof`, `tcpdump`, and `Wireshark`
+- Data exfiltration with `netcat`; stack buffer overflow analysis with `gcc` and `gdb`
+- Privilege escalation on Linux (`linPEAS`, cron/SUID abuse) and Windows (`winPEAS`, AlwaysInstallElevated with `msfvenom`)
+- 12 documented attack simulations plus 2 privilege-escalation write-ups, all executed against in-lab targets
 
 ### 🔵 Blue Team Activities
 - Packet inspection with `Wireshark`, `tcpdump`
 - Event log analysis on Windows (`Sysmon`, `Event Viewer`)
-- Linux monitoring via `auditd`, `ufw`, and `fail2ban`
-- Simulated detection and response
+- Linux monitoring via `auditd` and `ufw`, with watcher scripts that raise alerts
+- Splunk Enterprise with the Universal Forwarder collecting Security, System, Application, Directory Service, and DNS Server logs from the domain controller
+- Splunk alert actions that block an IP or disable an AD user/computer, with input validation, pinned SSH host keys, and a least-privilege service account ([details](Defense/Splunk-Response-Actions.md))
+- SSH honeypot (Cowrie) for attacker activity logging
 - Active Directory configuration and management
 - Group Policy creation and enforcement
 - DNS troubleshooting and domain join processes
@@ -51,21 +59,22 @@ Welcome to my personal cybersecurity home lab — a virtualized environment buil
 
 ## 📦 Tools and Technologies
 
-- **Red Team:** Kali Linux, Metasploit, Hydra, Gobuster, SQLmap, Burp Suite
-- **Blue Team:** Wireshark, Sysmon, auditd, tcpdump, iptables, Windows Event Viewer
+- **Red Team:** Kali Linux, Nmap, Metasploit, msfvenom, searchsploit, Hydra, smbclient, arpspoof, netcat, gcc/gdb, linPEAS, winPEAS
+- **Blue Team:** Splunk Enterprise + Universal Forwarder, Sysmon, auditd, UFW, Wireshark, tcpdump, Windows Event Viewer, Cowrie
 - **Infrastructure:** Proxmox, virtual bridges, static IP networking, Windows Server 2022 (Active Directory)
 - **Web Security:** DVWA, Apache, MySQL, PHP
+- **Scripting:** Bash, PowerShell
 
 ---
 
 ## 🧰 Directory Structure
 
 ```
-/Setup/                # VM configs, IPs, ISO details
-/Attack/               # Red team command logs, payloads, recon steps
-/Defense/              # Blue team logs, detections, scripts
-/Screenshots/          # Proof of work
-/Projects/             # Sub-projects like Pi-hole, Jellyfin, pfSense, etc.
+Setup/                # VM, AD, DVWA, Splunk, and honeypot setup guides
+Attack/                # Attack simulations and privilege-escalation write-ups
+Defense/               # Detections, watcher scripts, Splunk forwarding, and response actions
+screenshots/           # Proof of work
+projects/              # Placeholder for future sub-projects
 ```
 
 ---
@@ -83,8 +92,8 @@ Welcome to my personal cybersecurity home lab — a virtualized environment buil
 
 This lab is continuously evolving. Future upgrades include:
 - VLAN simulation and isolation
-- Dockerized service deployments
-- SIEM tools like Security Onion or Wazuh
+- Dockerized service deployments and internal services (Pi-hole, Jellyfin, pfSense)
+- Splunk detection searches mapped to MITRE ATT&CK, and additional SIEM tooling (e.g., Wazuh)
 - Automated attack simulations
 - Advanced Active Directory configuration (multi-DC, hybrid AD with Azure)
 - Integrate Linux clients with Active Directory for authentication
