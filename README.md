@@ -17,8 +17,7 @@ Welcome to my personal cybersecurity home lab — a virtualized environment buil
   - 📊 **Ubuntu (Splunk Enterprise)** – SIEM receiving AD logs via the Splunk Universal Forwarder
   - 🍯 **Cowrie** – SSH honeypot
 
-> IP addresses in the write-ups use the placeholder range `10.10.10.0/24`; host
-> numbers (the last octet) match the screenshots.
+> Text uses placeholder IPs (10.10.10.x); screenshots show the original private lab range (192.168.1.x). Last numbers match.
 
 ---
 

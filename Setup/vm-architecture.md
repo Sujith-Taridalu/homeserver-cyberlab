@@ -29,7 +29,7 @@ This document outlines the virtual machines deployed inside Proxmox for my home 
   - 8 GB RAM
   - 2 vCPU
   - 80 GB disk
-- **Tools:** Nmap, Metasploit, Hydra, Burp Suite, Wireshark, Nikto
+- **Tools:** Nmap, Metasploit, Hydra, Wireshark
 - **Network:** Bridged (`vmbr0`)
 - **IP:** 10.10.10.30
 
@@ -74,7 +74,7 @@ This document outlines the virtual machines deployed inside Proxmox for my home 
   - 32 GB disk
 - **Vulnerabilities:** FTP, Telnet, Samba, RMI, vulnerable web apps
 - **Network:** Bridged (`vmbr0`)
-- **IP:** 10.10.10.154
+- **IP:** 10.10.10.155
 
 ---
 
@@ -88,7 +88,7 @@ All VMs share the same Proxmox virtual bridge: `vmbr0`, simulating a LAN.
 | Kali Linux         | 10.10.10.30      | Attacker                      |
 | Windows 10         | 10.10.10.109     | Blue team (Domain-joined)     |
 | Ubuntu Server      | 10.10.10.188     | DVWA host                     |
-| Metasploitable2    | 10.10.10.154     | Vulnerable target             |
+| Metasploitable2    | 10.10.10.155     | Vulnerable target             |
 
 ---
 
